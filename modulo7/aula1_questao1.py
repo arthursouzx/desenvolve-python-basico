@@ -1,4 +1,13 @@
-nome = input("Digite seu nome: ")
+data = input("Digite uma data de nascimento: ")
 
-for i in range(1, len(nome) + 1):
-    print(nome[:i])
+dia, mes, ano = data.split("/")
+
+meses = [
+    "Janeiro", "Fevereiro", "Março", "Abril",
+    "Maio", "Junho", "Julho", "Agosto",
+    "Setembro", "Outubro", "Novembro", "Dezembro"
+]
+
+mes_extenso = meses[int(mes) - 1]
+
+print("Você nasceu em", dia, "de", mes_extenso, "de", ano + ".")

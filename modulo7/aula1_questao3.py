@@ -1,5 +1,18 @@
-frase = input("Digite a frase: ")
+import string
 
-espacos = frase.count(" ")
+while True:
+    frase = input('Digite uma frase (digite "fim" para encerrar): ')
 
-print("Espaços em branco:", espacos)
+    if frase.lower() == "fim":
+        break
+
+    frase_limpa = ""
+
+    for letra in frase:
+        if letra not in string.punctuation and letra != " ":
+            frase_limpa += letra.lower()
+
+    if frase_limpa == frase_limpa[::-1]:
+        print('"' + frase + '" é palíndromo')
+    else:
+        print('"' + frase + '" não é palíndromo')

@@ -1,6 +1,12 @@
-nome = input("Digite seu primeiro nome: ")
-sobrenome = input("Digite seu sobrenome: ")
+frase = input("Digite uma frase: ")
 
-nome_completo = nome + " " + sobrenome
+vogais = "aeiouAEIOU"
+frase_modificada = ""
 
-print("Bem-vinda,", nome_completo + "!")
+for letra in frase:
+    if letra in vogais:
+        frase_modificada += "*"
+    else:
+        frase_modificada += letra
+
+print("Frase modificada:", frase_modificada)

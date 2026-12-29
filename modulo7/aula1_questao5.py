@@ -1,11 +1,29 @@
-frase = input("Digite uma frase: ")
+import random
 
-vogais = "aeiou"
-indices = []
+def embaralhar_palavras(frase):
 
-for i in range(len(frase)):
-    if frase[i].lower() in vogais:
-        indices.append(i)
+    palavras = frase.split()
+    resultado = []
 
-print(len(indices), "vogais")
-print("Índices:", indices)
+    for palavra in palavras:
+
+        if len(palavra) > 3:
+            meio = list(palavra[1:-1])
+
+            random.shuffle(meio)
+
+            nova_palavra = palavra[0] + "".join(meio) + palavra[-1]
+
+        else:
+            nova_palavra = palavra
+
+        resultado.append(nova_palavra)
+
+    return " ".join(resultado)
+
+
+frase = "Python é uma linguagem de programação"
+
+resultado = embaralhar_palavras(frase)
+
+print(resultado)
